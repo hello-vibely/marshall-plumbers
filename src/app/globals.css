@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+/* ============================================================
+   THEME — Overwritten per project by the theme-engine skill.
+   The tokens below are neutral defaults.
+   ============================================================ */
+@theme {
+  /* Brand colors — Marshall Plumbers */
+  --color-primary: #1B3A5C;
+  --color-primary-light: #2A4F78;
+  --color-accent: #E8A317;
+  --color-accent-hover: #D19215;
+
+  /* Surfaces */
+  --color-surface-dark: #0F2338;
+  --color-surface-light: #f9fafb;
+  --color-surface-warm: #FAF5EB;
+
+  /* Text */
+  --color-text-primary: #111827;
+  --color-text-on-dark: #f9fafb;
+  --color-text-muted: #6b7280;
+
+  /* Fonts — Marshall Plumbers */
+  --font-heading: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ============================================================
+   GRADIENTS — Generated per project by theme-engine
+   ============================================================ */
+:root {
+  --gradient-dark: linear-gradient(135deg, var(--color-primary) 0%, var(--color-surface-dark) 100%);
+  --gradient-accent: linear-gradient(135deg, var(--color-accent) 0%, var(--color-primary) 100%);
+}
+
+/* ============================================================
+   BASE STYLES
+   ============================================================ */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-light);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+/* Skip navigation link */
+.skip-nav {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  background: var(--color-primary);
+  color: var(--color-text-on-dark);
+  transition: top 0.2s;
+}
+
+.skip-nav:focus {
+  top: 0;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
